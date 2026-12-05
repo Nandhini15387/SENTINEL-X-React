@@ -1,0 +1,11 @@
+import express from 'express';
+import cors from 'cors';
+import {snapshot,state,record} from './engine.js';
+const app=express();app.use(cors());app.use(express.json());
+app.get('/api/health',(_req,res)=>res.json({status:'ok',service:'SENTINEL-X API'}));
+app.get('/api/dashboard',(_req,res)=>res.json(snapshot()));
+app.post('/api/simulate-failure',(req,res)=>{if(req.body?.approved!==true)return res.status(403).json({error:'Explicit approval is required.'});state.failed=true;const incident=record('FAILURE INJECTION',false);res.json({message:'Controlled failure simulation activated.',incident,...snapshot()});});
+app.post('/api/recover',(req,res)=>{if(req.body?.approved!==true)return res.status(403).json({error:'Explicit approval is required.'});if(!state.failed)return res.status(409).json({error:'There is no active simulated failure.'});state.failed=false;const verified=!state.failed;const incident=record('RECOVERY',verified);res.json({message:'Controlled recovery completed and verified.',verified,incident,...snapshot()});});
+app.get('/api/incidents',(_req,res)=>res.json(state.incidents));
+const port=process.env.PORT||4000;if(process.env.NODE_ENV!=='production')app.listen(port,()=>console.log(`SENTINEL-X API listening on ${port}`));
+export default app;

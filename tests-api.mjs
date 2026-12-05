@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { state, snapshot, record } from './backend/engine.js';
+const healthy=snapshot();
+assert.equal(healthy.cloud.status,'HEALTHY');
+assert.equal(healthy.anomalies.length,0);
+state.failed=true;
+const failed=snapshot();
+assert.equal(failed.cloud.http_status,503);
+assert.equal(failed.investigation.severity,'CRITICAL');
+state.failed=false;
+record('RECOVERY',true);
+assert.equal(state.incidents.length,1);
+console.log('Engine smoke tests passed.');
