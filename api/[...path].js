@@ -1,2 +1,4 @@
 // Catch-all Vercel serverless route: /api/* -> the Express application.
-export { default } from '../backend/server.js';
+import app from '../backend/server.js';
+
+export default app;

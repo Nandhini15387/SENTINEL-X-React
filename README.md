@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # SENTINEL-X — React + Vite + Node.js + Express
 
 A single-domain SENTINEL-X web application with a React/Vite static frontend and an Express API. The original Python/Streamlit and Flask runtime have been replaced in this package by JavaScript implementations of the dashboard and controlled demonstration workflows.
@@ -28,16 +27,19 @@ A single-domain SENTINEL-X web application with a React/Vite static frontend and
 ```text
 SENTINEL-X-React/
 ├── api/
-│   └── index.js              # Vercel serverless Express entrypoint
+│   └── [...path].js          # Vercel serverless Express catch-all entrypoint
 ├── backend/
-│   ├── engine.js             # telemetry demo, anomaly and diagnosis logic
+│   ├── engine.js             # synthetic telemetry, rule-based anomaly & diagnosis logic
 │   └── server.js             # Express API
 ├── frontend/
+│   ├── public/
+│   │   └── favicon.svg       # SENTINEL-X shield SVG favicon
+│   ├── index.html
 │   └── src/
 │       ├── App.jsx           # dashboard
 │       ├── main.jsx
-│       └── style.css         # responsive dark premium UI
-├── index.html
+│       └── style.css         # responsive Obsidian Authority UI
+├── tests-api.mjs             # engine & HTTP API integration tests
 ├── package.json
 ├── vite.config.js
 ├── vercel.json
@@ -46,19 +48,25 @@ SENTINEL-X-React/
 
 ## Run locally (Windows PowerShell)
 
-Install Node.js 20 or later. Open PowerShell in the extracted project folder and run:
+Install Node.js 20 or later. Open PowerShell in the `SENTINEL-X-React` folder and run:
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Open the Vite URL printed in the terminal (normally `http://localhost:5173`). The Express API runs at `http://localhost:4000`; Vite proxies `/api` requests to it.
+Open the Vite URL printed in the terminal (`http://localhost:5173`). The Express API runs at `http://localhost:4000` (configurable via `PORT`); Vite proxies `/api` requests to it.
 
 To run only the backend:
 
 ```powershell
 npm run dev:server
+```
+
+To run the automated API & engine tests:
+
+```powershell
+npm test
 ```
 
 To create a production frontend build:
@@ -88,18 +96,9 @@ Invoke-RestMethod -Method Post -Uri http://localhost:4000/api/recover -ContentTy
 
 ## Deploy to Vercel
 
-1. Push this project folder's contents to a **new or dedicated GitHub repository**. Do not upload `node_modules` or `.env`.
+1. Push the `SENTINEL-X-React` project folder contents to a **new or dedicated GitHub repository**. Do not upload `node_modules` or `.env`.
 2. In Vercel choose **Add New → Project**, import that repository.
-3. Set the project root directory to `./`.
-4. Vercel should use the included `vercel.json`. Build command: `npm run build`; output directory: `dist`.
-5. Deploy. The static React site is served from `dist`, and `/api/*` is routed to the Express serverless entrypoint in `api/[...path].js`.
+3. Set the project root directory to `./` (or `SENTINEL-X-React` if pushing the outer wrapper folder).
+4. Vercel uses the included `vercel.json`: build command `npm run build`, output directory `dist`.
+5. Deploy. The static React site is served from `dist`, and `/api/*` is routed to the Express serverless entrypoint in `api/[...path].js` without being rewritten to `index.html`.
 6. Test `/api/health` and the dashboard URL.
-
-No external service binding is required in this single-project arrangement. The Express API and static frontend are deployed together under one Vercel project/domain.
-
-## Replacing the original Python edition
-
-This package is a JavaScript migration starter based on the supplied source and feature set. It recreates the main dashboard sections and the core threshold/diagnostic and controlled recovery demonstration. It is **not a byte-for-byte or feature-complete port** of every Streamlit behavior. The original project should be retained as a reference until all required workflows, persistent storage, authentication, and any genuine telemetry agent have been separately implemented and tested.
-=======
-# SENTINEL-X-React
->>>>>>> a9fe700dda8ebb3b96da62918a982bf23ab2ced3
