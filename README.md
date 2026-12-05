@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SENTINEL-X — React + Vite + Node.js + Express
 
 A single-domain SENTINEL-X web application with a React/Vite static frontend and an Express API. The original Python/Streamlit and Flask runtime have been replaced in this package by JavaScript implementations of the dashboard and controlled demonstration workflows.
@@ -99,3 +100,6 @@ No external service binding is required in this single-project arrangement. The 
 ## Replacing the original Python edition
 
 This package is a JavaScript migration starter based on the supplied source and feature set. It recreates the main dashboard sections and the core threshold/diagnostic and controlled recovery demonstration. It is **not a byte-for-byte or feature-complete port** of every Streamlit behavior. The original project should be retained as a reference until all required workflows, persistent storage, authentication, and any genuine telemetry agent have been separately implemented and tested.
+=======
+# SENTINEL-X-React
+>>>>>>> a9fe700dda8ebb3b96da62918a982bf23ab2ced3
